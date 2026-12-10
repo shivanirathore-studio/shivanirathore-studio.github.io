@@ -77,7 +77,23 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-weight:700;font-size:12px;letter-spacing:3px;color:var(--muted)}
 @keyframes rise{from{transform:translate(-50%,120px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 @keyframes blink{50%{opacity:.35}}
-@media(max-width:760px){.hside{display:none}.hname{bottom:auto;top:150px}.hero-word{top:80px;opacity:.45}.me{height:60vh}}
+.mcta{display:none;position:absolute;left:18px;bottom:28px;flex-direction:column;gap:10px;pointer-events:auto;z-index:3}
+.mcta a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:var(--bd);box-shadow:4px 4px 0 var(--ink);background:var(--card);color:var(--ink)}
+.mcta a.p{background:var(--acc);color:#fff}
+.spinhint{display:none;position:absolute;left:22px;bottom:150px;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted);opacity:.8;animation:hint 2.4s ease-in-out infinite}
+@keyframes hint{50%{transform:translateX(-8px)}}
+@media(max-width:760px){
+#top{min-height:640px;height:100svh}
+.hero-word{display:none}
+.hero-in::before{content:"";position:absolute;left:0;top:0;width:100%;height:62%;background:linear-gradient(105deg,color-mix(in srgb,var(--bg) 92%,transparent) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 45%,transparent 75%)}
+.hname{bottom:auto;top:118px;left:18px;padding:0}.hname .s{font-size:22px}.hname h1{font-size:clamp(44px,13vw,58px)}
+.hside{display:block;left:18px;right:auto;bottom:auto;top:calc(118px + 26px + clamp(92px,27vw,120px));text-align:left;max-width:62vw}
+.hside .pill{font-size:12px;padding:6px 11px}.hside p{font-size:14px;margin-top:8px;text-shadow:0 1px 10px var(--bg)}
+.me{height:58svh;left:64%}
+.mcta{display:flex}
+.spinhint{display:block}.scrollcue{display:none}
+}
+
 </style>
 <header id="top">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -86,6 +102,8 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 <img class="me" src="assets/img/hero.webp" alt="Shivani Rathore">
 <div class="hname"><div class="s">Hello, I'm</div><h1 class="d">Shivani<br><em>Rathore</em></h1></div>
 <div class="hside"><span class="pill"><i></i>Available for freelance</span><p>Your entire content team, <span class="s">in one person.</span></p></div>
+<div class="mcta"><a class="p" href="#reel">▶ Watch showreel</a><a href="#work">See the work</a></div>
+<div class="spinhint" aria-hidden="true">↔ swipe to spin the work</div>
 <div class="scrollcue">SCROLL</div>
 </div>
 </header>

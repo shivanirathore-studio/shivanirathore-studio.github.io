@@ -134,20 +134,29 @@ import('./three.module.min.js').then(THREE => {
   const group = new THREE.Group(); scene.add(group);
   const mobile = innerWidth < 760;
   const srcs = [...REELS.map(r => V + r[0] + '.jpg'), ...DECKS.map(d => `${C}c_${d[0]}_1.webp`), ...WALL.slice(0, 8).map(w => G + w[0] + '.webp'), ...BAGS.map(b => `${B}${b}_1_usb-port.webp`), ...YT.map(y => V + y[0] + '.jpg')];
-  const list = mobile ? srcs.filter((_, i) => i % 2 === 0) : srcs;
+  const list = mobile ? srcs.filter((_, i) => i % 3 !== 2) : srcs;
   const loader = new THREE.TextureLoader(); const cards = [];
   list.forEach((src, i) => {
     loader.load(src, tex => {
       tex.colorSpace = THREE.SRGBColorSpace;
-      const a = tex.image.width / tex.image.height; const h = a < 0.8 ? 2.1 : 1.6;
+      const a = tex.image.width / tex.image.height; const h = mobile ? (a < 0.8 ? 1.75 : 1.35) : (a < 0.8 ? 2.1 : 1.6);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(h * a, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide }));
-      const ang = i / list.length * Math.PI * 2 * 2.2; const rad = 6.4 + (i % 3) * 1.1;
-      m.position.set(Math.cos(ang) * rad, ((i / list.length) - 0.5) * 9 + Math.sin(i * 1.7) * 0.6, Math.sin(ang) * rad);
+      // laptop: wide ring; phone: tall helix that fits a portrait screen
+      const ang = i / list.length * Math.PI * 2 * (mobile ? 3.2 : 2.2); const rad = mobile ? 2.7 + (i % 3) * 0.45 : 6.4 + (i % 3) * 1.1;
+      const ySpread = mobile ? 15 : 9;
+      m.position.set(Math.cos(ang) * rad, ((i / list.length) - 0.5) * ySpread + Math.sin(i * 1.7) * 0.6, Math.sin(ang) * rad);
       m.userData = { ang, rad, y: m.position.y, sp: 0.6 + (i % 5) * 0.08 };
       group.add(m); cards.push(m);
     });
   });
-  let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+  let mx = 0, my = 0; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } });
+  // phone: swipe sideways on the hero to spin the work cloud (vertical scroll still works), tilt the phone for parallax
+  let spin = 0, vel = 0, tx = null;
+  hero.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchmove', e => { if (tx === null) return; const x = e.touches[0].clientX; vel = (x - tx) * 0.006; spin += vel; tx = x; }, { passive: true });
+  hero.addEventListener('touchend', () => { tx = null; }, { passive: true });
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; mx = Math.max(-0.5, Math.min(0.5, e.gamma / 60)); my = Math.max(-0.5, Math.min(0.5, (e.beta - 45) / 90)); });
+  if (mobile) { cam.fov = 62; cam.position.z = 10; }
   const size = () => { const w = hero.clientWidth, h = hero.clientHeight; r3.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   size(); addEventListener('resize', size);
   let vis = true; new IntersectionObserver(es => vis = es[0].isIntersecting).observe(hero);
@@ -155,10 +164,13 @@ import('./three.module.min.js').then(THREE => {
   const tick = () => {
     requestAnimationFrame(tick); if (!vis) return;
     const t = clock.getElapsedTime(); const sc = Math.min(1, scrollY / innerHeight);
-    group.rotation.y = (reduce ? 0 : t * 0.08) + sc * 1.2;
-    cards.forEach(m => { const u = m.userData; m.position.y = u.y + (reduce ? 0 : Math.sin(t * u.sp + u.ang) * 0.25); m.lookAt(cam.position.x * 0.3, m.position.y, cam.position.z); const wp = m.getWorldPosition(new THREE.Vector3()); m.material.opacity = Math.max(0.15, Math.min(1, (wp.z + 8) / 10)); });
+    if (tx === null) { vel *= 0.94; spin += vel; }
+    const intro = reduce ? 1 : Math.min(1, t / 1.6), ie = 1 - Math.pow(1 - intro, 3);
+    group.scale.setScalar(0.35 + 0.65 * ie);
+    group.rotation.y = (reduce ? 0 : t * (mobile ? 0.13 : 0.08)) + sc * 1.2 + spin + (1 - ie) * 2.4;
+    cards.forEach(m => { const u = m.userData; m.position.y = u.y + (reduce ? 0 : Math.sin(t * u.sp + u.ang) * 0.25); m.lookAt(cam.position.x * 0.3, m.position.y, cam.position.z); const wp = m.getWorldPosition(new THREE.Vector3()); m.material.opacity = mobile ? Math.max(0.3, Math.min(1, (wp.z + 5) / 6)) : Math.max(0.15, Math.min(1, (wp.z + 8) / 10)); });
     cam.position.x += (mx * 2.2 - cam.position.x) * 0.05; cam.position.y += (-my * 1.4 - cam.position.y) * 0.05;
-    cam.position.z = 12 - sc * 7; cam.lookAt(0, 0, 0);
+    cam.position.z = (mobile ? 10 : 12) - sc * (mobile ? 5 : 7); cam.lookAt(0, 0, 0);
     r3.render(scene, cam);
   };
   tick();
