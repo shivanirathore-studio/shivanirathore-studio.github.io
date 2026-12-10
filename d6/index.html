@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The One-Woman Content Team — a film by Shivani Rathore</title>
+<meta name="description" content="Scroll through Shivani Rathore's portfolio like a film — reels, carousels, the bag edit, graphics and the end credits.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE moody, dramatic, narrated · IDEA her portfolio is a film; scrolling plays the scenes
+   PICTURE black screen, letterbox bars, grain, yellow subtitles · COLOUR black, bone white, subtitle yellow
+   TYPE Cormorant Garamond for titles, Courier Prime for subtitles and slates */
+:root{--bk:#050505;--bone:#efe9dd;--mut:#8b857a;--sub:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bk);color:var(--bone);font:16px/1.5 "Courier Prime",ui-monospace,monospace;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+img,video{display:block;max-width:100%}
+.ti{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:.9;letter-spacing:-.01em;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.grain{position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .5s steps(4) infinite}
+@keyframes gr{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(1%,1%)}}
+.lbx{position:fixed;left:0;right:0;height:7vh;background:#000;z-index:60;pointer-events:none}.lbx.t{top:0}.lbx.b{bottom:0}
+.slate{position:fixed;z-index:65;top:1.6vh;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.slate a{color:var(--sub);text-decoration:none;border:1px solid var(--sub);padding:6px 12px;min-height:34px;display:inline-flex;align-items:center}
+.subt{position:fixed;z-index:66;left:50%;bottom:10vh;transform:translateX(-50%);width:min(900px,92vw);text-align:center;color:var(--sub);font-size:clamp(17px,2vw,24px);text-shadow:0 2px 6px #000,0 0 2px #000;min-height:1.5em;transition:opacity .3s}
+.rec{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e33;margin-right:8px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.leader{position:fixed;inset:0;z-index:90;background:#2b2a27;display:grid;place-items:center;transition:opacity .5s}
+.leader.off{opacity:0;pointer-events:none}
+.leader svg{width:min(60vmin,420px)}
+.leader .n{font-family:"Courier Prime";font-size:120px;font-weight:700;fill:#111}
+.leader button{position:absolute;bottom:40px;background:none;border:1px solid #888;color:#ccc;padding:8px 16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.scene{position:relative}
+.st{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.card{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+</style>
+<div class="leader" id="leader"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#d9d3c4"/><circle cx="100" cy="100" r="78" fill="none" stroke="#111" stroke-width="2"/><line x1="0" y1="100" x2="200" y2="100" stroke="#111"/><line x1="100" y1="0" x2="100" y2="200" stroke="#111"/><path id="sweep" fill="rgba(0,0,0,.35)"/><text class="n" id="ln" x="100" y="140" text-anchor="middle">3</text></svg><button id="skip">Skip ▸</button></div>
+<div class="grain" aria-hidden="true"></div><div class="lbx t"></div><div class="lbx b"></div>
+<header class="slate"><span><span class="rec"></span><span id="sc">Opening</span></span><a id="wa0">Cast her ↗</a></header>
+<div class="subt" id="subt" aria-live="polite"></div>
+
+<style>
+.s0 .st{text-align:center}
+.s0 .pre{opacity:calc(1 - var(--p) * 3)}
+.s0 h1{font-size:clamp(54px,11vw,190px);letter-spacing:calc(.12em - var(--p) * .14em);opacity:clamp(0,calc(.35 + var(--p) * 3),1);transform:scale(calc(1.15 - var(--p) * .15))}
+.s0 h1 i{font-weight:500;display:block;font-size:.42em;letter-spacing:.02em;color:var(--mut)}
+.s0 .down{position:absolute;bottom:18vh;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;color:var(--mut);opacity:calc(1 - var(--p) * 4)}
+</style>
+<section class="scene s0" data-h="260" data-name="Opening" data-subs='[[0.05,""],[0.4,"Every brand needs content. Most hire a whole team."],[0.7,"This brand hired one person."]]'><div class="st"><div>
+<p class="card pre">A Shivani Rathore production</p>
+<h1 class="ti">The One-Woman<br>Content Team<i>a portfolio in eight scenes</i></h1>
+</div><div class="down">Scroll to roll ↓</div></div></section>
+
+<style>
+.s1 .st{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:0 6vw;place-items:center stretch}
+.s1 .her{height:84vh;display:flex;justify-content:center;align-items:flex-end;align-self:end}
+.s1 .her img{height:100%;width:auto;max-width:none;filter:grayscale(calc(1 - var(--p) * 1.6)) contrast(1.1);transform:translateY(calc((1 - var(--p)) * 8vh)) scale(calc(1.06 - var(--p) * .06))}
+.s1 h2{font-size:clamp(46px,7vw,120px)}
+.s1 .lines p{font-size:clamp(18px,1.8vw,26px);margin:14px 0 0;opacity:0;transform:translateY(16px);transition:all .6s}
+.s1 .lines p.on{opacity:1;transform:none}
+.s1 .lines b{color:var(--sub)}
+@media(max-width:760px){.s1 .st{grid-template-columns:minmax(0,1fr);align-content:center;padding:9vh 20px}.s1 .her{height:46vh;align-self:auto}.s1 h2{font-size:44px}}
+</style>
+<section class="scene s1" data-h="300" data-name="Scene 1 · The lead" data-subs='[[0.02,"Scene 1. The lead."],[0.35,"Agra. Two years in. Sixty-plus projects."],[0.7,"She edits. She designs. She posts."]]'><div class="st">
+<div class="her"><img id="denim" alt="Shivani Rathore"></div>
+<div><p class="card">Introducing</p><h2 class="ti">Shivani<br>Rathore</h2><div class="lines" id="s1l"><p><b>Video editor</b> — reels, YouTube, ads.</p><p><b>Graphic designer</b> — carousels, posters, product sets.</p><p><b>Social media manager</b> — calendar, captions, growth.</p></div></div>
+</div></section>
+
+<style>
+.s2 .st{background:#000}
+.s2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(calc(var(--p) * 140% - 5%) at 50% 50%)}
+.s2 .t{position:relative;z-index:2;text-align:center;mix-blend-mode:difference;opacity:calc(1 - var(--p) * 2.2)}
+.s2 .t h2{font-size:clamp(60px,12vw,210px);font-style:italic}
+.s2 .snd{position:absolute;z-index:3;right:24px;bottom:9vh;background:rgba(0,0,0,.6);border:1px solid var(--bone);padding:8px 14px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;min-height:40px;opacity:clamp(0,calc(var(--p) * 3 - 1),1)}
+</style>
+<section class="scene s2" data-h="320" data-name="Scene 2 · The reel" data-subs='[[0.05,"Scene 2. The showreel."],[0.45,"Seven brands. Thirty-five seconds."],[0.8,"(Tap the sound button. She mixed that too.)"]]'><div class="st">
+<video id="srv" muted loop playsinline preload="metadata"></video>
+<div class="t"><p class="card">Scene 2</p><h2 class="ti">Roll it.</h2></div>
+<button class="snd" id="snd">🔈 Sound on</button>
+</div></section>
+
+<style>
+.s3 .st{place-items:center start}
+.s3 .hd{position:absolute;top:12vh;left:6vw;z-index:2}.s3 .hd h2{font-size:clamp(40px,6vw,96px)}
+.film{display:flex;gap:18px;padding:26px 30px;background:#111;position:relative;will-change:transform;transform:translateX(calc(var(--x) * 1px))}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 10px,#efe9dd 10px 22px,transparent 22px 34px);opacity:.75}
+.film::before{top:6px}.film::after{bottom:6px}
+.film figure{margin:0;flex:none;width:min(22vh*1.1,46vw)}
+.film video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#222;max-height:56vh}
+.film figcaption{font-size:11px;color:var(--mut);padding-top:6px;letter-spacing:.06em}
+.film figcaption b{color:var(--bone);display:block}
+</style>
+<section class="scene s3" data-h="420" data-name="Scene 3 · Reels" data-subs='[[0.03,"Scene 3. The reels."],[0.35,"Diwali for Hapsman. Bath sets for DM Living."],[0.65,"Hooks, captions, motion — every frame, hers."]]'><div class="st">
+<div class="hd"><p class="card">Scene 3</p><h2 class="ti">Reel after reel</h2></div>
+<div class="film" id="film"></div>
+</div></section>
+
+<style>
+.s4 .st{perspective:1400px}
+.s4 .hd{position:absolute;top:11vh;text-align:center;left:0;right:0;z-index:5}.s4 .hd h2{font-size:clamp(40px,6vw,96px)}
+.fan{position:relative;width:min(300px,52vw);aspect-ratio:4/5;margin-top:10vh}
+.fan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;box-shadow:0 20px 40px rgba(0,0,0,.7);transition:transform .2s linear;transform-origin:50% 120%}
+</style>
+<section class="scene s4" data-h="340" data-name="Scene 4 · Carousels" data-subs='[[0.03,"Scene 4. The carousels."],[0.35,"Sundar Pichai’s dosa. Ratan Tata’s chai."],[0.7,"One of them? 177,000 impressions."]]'><div class="st">
+<div class="hd"><p class="card">Scene 4</p><h2 class="ti">Swipe, swipe, saved.</h2></div>
+<div class="fan" id="fan"></div>
+</div></section>
+
+<style>
+.s5 .st{background:radial-gradient(40% 50% at 50% 60%,#2a2620,#050505 70%)}
+.s5 .hd{position:absolute;top:11vh;text-align:center;left:0;right:0}.s5 .hd h2{font-size:clamp(40px,6vw,96px);font-style:italic}
+.bagstage{position:relative;width:min(380px,70vw);height:52vh;margin-top:12vh}
+.bagstage img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%) scale(.85);opacity:0;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 30px rgba(0,0,0,.8))}
+.bagstage img.on{opacity:1;transform:translateX(-50%) scale(1)}
+.spot{position:absolute;left:50%;top:0;width:60vw;height:100%;transform:translateX(-50%);background:conic-gradient(from 165deg at 50% 0,transparent 0,rgba(255,240,200,.14) 15deg,transparent 30deg);pointer-events:none}
+.bagname{position:absolute;bottom:20vh;right:6vw;text-align:right}.bagname b{display:block;font-family:"Cormorant Garamond";font-size:clamp(28px,3.4vw,52px);font-style:italic}
+.dots{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}.dots i{width:22px;height:2px;background:#444}.dots i.on{background:var(--sub)}
+@media(max-width:760px){.bagname{right:0;left:0;text-align:center;bottom:22vh}.dots{justify-content:center}}
+</style>
+<section class="scene s5" data-h="420" data-name="Scene 5 · The bag edit" data-subs='[[0.03,"Scene 5. The bag edit."],[0.3,"FS Focus. Seven backpacks."],[0.6,"Five listing images each — hero, ports, wheels, pockets, rain."]]'><div class="st">
+<div class="spot"></div><div class="hd"><p class="card">Scene 5</p><h2 class="ti">The bag edit</h2></div>
+<div class="bagstage" id="bagstage"></div>
+<div class="bagname"><span class="card" id="bagn">01 / 07</span><b id="bagt"></b><div class="dots" id="bagd"></div></div>
+</div></section>
+
+<style>
+.s6 .st{display:block}
+.mont{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:4px;padding:7vh 0}
+.mont div{overflow:hidden;background:#111;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.mont div.on{clip-path:inset(0 0 0 0)}
+.mont img{width:100%;height:100%;object-fit:cover}
+.mont .t{display:grid;place-items:center;background:var(--bk);text-align:center;padding:10px}
+.mont .t h2{font-size:clamp(32px,4.4vw,72px)}
+@media(max-width:760px){.mont{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="scene s6" data-h="300" data-name="Scene 6 · Montage" data-subs='[[0.03,"Scene 6. The montage."],[0.4,"Posters. Ad creatives. Memes for CRED and Goibibo."],[0.75,"Cut to: a feed people actually stop on."]]'><div class="st"><div class="mont" id="mont"></div></div></section>
+
+<style>
+.s7 .st{grid-template-rows:auto 1fr;align-content:center;padding:11vh 4vw 9vh;gap:16px}
+.s7 h2{font-size:clamp(40px,5.4vw,88px);text-align:center}
+.quad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:1400px;transform:scale(calc(.85 + var(--p) * .15));opacity:clamp(0,calc(var(--p) * 3),1)}
+.quad figure{margin:0;position:relative}.quad video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+.quad figcaption{position:absolute;left:8px;bottom:6px;font-size:11px;background:rgba(0,0,0,.65);padding:2px 6px}
+@media(max-width:760px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="scene s7" data-h="260" data-name="Scene 7 · Long-form" data-subs='[[0.03,"Scene 7. The long cut."],[0.4,"Full YouTube episodes. Meta and Google ads."],[0.75,"And films about her own life."]]'><div class="st"><h2 class="ti">The long cut</h2><div class="quad" id="quad"></div></div></section>
+
+<style>
+.s8 .st{text-align:center;padding:0 6vw}
+.s8 h2{font-size:clamp(20px,2vw,28px);letter-spacing:.4em;text-transform:uppercase;font-family:"Courier Prime";font-weight:400;color:var(--mut);margin-bottom:5vh}
+.cast{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,4vw,56px);align-items:center;max-width:1100px}
+.cast div{width:clamp(110px,14vw,190px);height:90px;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:all .7s}
+.cast div.on{opacity:1;transform:none}
+.cast div{background:var(--bone);padding:14px}.cast img{max-height:62px;object-fit:contain;filter:grayscale(1) contrast(1.15)}
+</style>
+<section class="scene s8" data-h="220" data-name="Scene 8 · Starring" data-subs='[[0.05,"Scene 8. With appearances by…"]]'><div class="st"><div><h2>Starring</h2><div class="cast" id="cast"></div></div></div></section>
+
+<style>
+.cr .st{display:block}
+.roll{position:absolute;left:0;right:0;top:100%;text-align:center;transform:translateY(calc(var(--p) * -1 * var(--rh)))}
+.roll .role{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-top:34px}
+.roll .who{font-family:"Cormorant Garamond";font-size:clamp(26px,3vw,44px);font-weight:700}
+.roll .gap{height:24vh}
+.fin h2{font-size:clamp(58px,10vw,170px);font-style:italic}
+.fin .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.fin .cta a{min-height:52px;padding:0 26px;display:inline-flex;align-items:center;border:1px solid var(--bone);text-decoration:none;letter-spacing:.15em;text-transform:uppercase;font-size:13px}
+.fin .cta a.p{background:var(--sub);color:#000;border-color:var(--sub);font-weight:700}
+.fin p{color:var(--mut);margin-top:22px}
+</style>
+<section class="scene cr" data-h="520" data-name="End credits" data-subs='[[0.02,""]]'><div class="st"><div class="roll" id="roll"></div></div></section>
+
+<script type="module">
+import { ME, STATS, SERVICES, REELS, YT, ADS, CINE, DECKS, BAGS, GFX, MEMES, BRANDS, esc } from '../shared/data.js';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$('#wa0').href = ME.wa; $('#denim').src = ME.photoFull;
+const srv = $('#srv'); srv.src = ME.showreel; srv.poster = ME.showreelPoster;
+$('#snd').onclick = () => { srv.muted = !srv.muted; $('#snd').textContent = srv.muted ? '🔈 Sound on' : '🔊 Sound off'; srv.play().catch(() => {}); };
+$('#film').innerHTML = REELS.map(r => `<figure><video src="${r.src}" poster="${r.poster}" muted loop playsinline preload="none"></video><figcaption><b>${esc(r.brand)}</b>${esc(r.title)}</figcaption></figure>`).join('');
+const FAN = [DECKS[0], DECKS[3], DECKS[5], DECKS[1]].flatMap(d => d.pages.slice(0, 2));
+$('#fan').innerHTML = FAN.map((p, i) => `<img src="${p}" alt="Carousel slide" style="z-index:${FAN.length - i}">`).join('');
+$('#bagstage').innerHTML = BAGS.map(b => `<img src="${b.cut}" alt="${esc(b.name)}">`).join('');
+$('#bagd').innerHTML = BAGS.map(() => '<i></i>').join('');
+const M = [GFX[3], GFX[0], MEMES[0], GFX[6], GFX[1], null, GFX[5], MEMES[1], GFX[8], GFX[4], MEMES[2], GFX[10]];
+$('#mont').innerHTML = M.map(x => x ? `<div><img loading="lazy" src="${x.src}" alt="${esc(x.brand + ' — ' + x.title)}"></div>` : `<div class="t"><div><p class="card">Scene 6</p><h2 class="ti">Montage</h2></div></div>`).join('');
+$('#quad').innerHTML = [...YT, ...CINE.slice(0, 1), ...ADS.slice(0, 2)].map(r => `<figure><video src="${r.src}" poster="${r.poster}" muted loop playsinline preload="none"></video><figcaption>${esc(r.brand)} · ${esc(r.title)}</figcaption></figure>`).join('');
+$('#cast').innerHTML = BRANDS.map(b => `<div><img src="${b.logo}" alt="${esc(b.name)}"></div>`).join('');
+const CRED = [['Directed by', 'Shivani Rathore'], ['Edited by', 'Shivani Rathore'], ['Graphic design', 'Shivani Rathore'], ['Carousels', 'Shivani Rathore'], ['Social media', 'Shivani Rathore'], ['Captions & posting', 'Shivani Rathore'], ['Memes', 'Shivani Rathore'], ['Catering (chai)', 'Shivani Rathore'], ['Running time', '2+ years · 60+ projects'], ['Highest reach', '177K+ impressions'], ['Filmed in', ME.city]];
+$('#roll').innerHTML = `<p class="card" style="margin-bottom:10vh">The End?</p>` + CRED.map(([r, w]) => `<div class="role">${esc(r)}</div><div class="who">${esc(w)}</div>`).join('') + `<div class="gap"></div><div class="fin"><p class="card">Coming soon</p><h2 class="ti">Your brand.</h2><p style="color:var(--bone);font-size:18px">Reels, carousels, product graphics, ads and monthly social media.<br>Let’s write the next scene together.</p><div class="cta"><a class="p" href="${ME.wa}">WhatsApp Shivani</a><a href="${ME.linkedin}">LinkedIn</a><a href="mailto:${ME.email}">Email</a></div><p>${esc(ME.phone)} · ${esc(ME.email)}</p></div><div class="gap" style="height:30vh"></div>`;
+
+/* ---------- scroll engine ---------- */
+const scenes = $$('.scene');
+scenes.forEach(s => s.style.height = s.dataset.h + 'vh');
+const subt = $('#subt'); let curSub = null;
+const setSub = t => { if (t === curSub) return; curSub = t; subt.style.opacity = 0; setTimeout(() => { subt.textContent = t; subt.style.opacity = 1; }, 220); };
+const playIf = (vs, on) => vs.forEach(v => { if (on) { if (v.paused) { v.preload = 'auto'; v.play().catch(() => {}); } } else if (!v.paused) v.pause(); });
+const frame = () => {
+  const vh = innerHeight;
+  scenes.forEach((s, si) => {
+    const r = s.getBoundingClientRect(); const len = r.height - vh; const p = Math.min(1, Math.max(0, -r.top / len));
+    s.style.setProperty('--p', p.toFixed(4));
+    const active = r.top <= vh * .5 && r.bottom >= vh * .5;
+    const vs = [...s.querySelectorAll('video')];
+    if (s.classList.contains('s3')) { const f = $('#film'); const max = f.scrollWidth - innerWidth + 60; f.style.setProperty('--x', (-p * max + 30).toFixed(1)); playIf(vs.filter(v => { const b = v.getBoundingClientRect(); return b.right > 0 && b.left < innerWidth && active; }), true); playIf(vs.filter(v => { const b = v.getBoundingClientRect(); return !(b.right > 0 && b.left < innerWidth && active); }), false); }
+    else playIf(vs, r.top < vh && r.bottom > 0);
+    if (!active) return;
+    $('#sc').textContent = s.dataset.name;
+    const subs = JSON.parse(s.dataset.subs); let t = ''; subs.forEach(([at, txt]) => { if (p >= at) t = txt; }); setSub(t);
+    if (s.classList.contains('s1')) $$('#s1l p').forEach((el, i) => el.classList.toggle('on', p > .25 + i * .17));
+    if (s.classList.contains('s4')) $$('#fan img').forEach((im, i) => { const n = FAN.length, a = (i - (n - 1) / 2) * 9 * Math.min(1, p * 1.6), x = (i - (n - 1) / 2) * 26 * Math.min(1, p * 1.6); im.style.transform = `translateX(${x}%) rotate(${a}deg) translateZ(${-i * 4}px)`; });
+    if (s.classList.contains('s5')) { const k = Math.min(BAGS.length - 1, Math.floor(p * BAGS.length * .999)); $$('#bagstage img').forEach((im, i) => im.classList.toggle('on', i === k)); $('#bagt').textContent = BAGS[k].name; $('#bagn').textContent = `0${k + 1} / 0${BAGS.length}`; $$('#bagd i').forEach((d, i) => d.classList.toggle('on', i <= k)); }
+    if (s.classList.contains('s6')) $$('#mont div').forEach((d, i) => d.classList.toggle('on', p > .04 + ((i * 5) % 12) / 12 * .6));
+    if (s.classList.contains('s8')) $$('#cast div').forEach((d, i) => d.classList.toggle('on', p > .1 + i * .1));
+    if (s.classList.contains('cr')) { const roll = $('#roll'); s.style.setProperty('--rh', (roll.offsetHeight + vh * .2) + 'px'); setSub(''); }
+  });
+  requestAnimationFrame(frame);
+};
+
+/* ---------- leader countdown ---------- */
+const leader = $('#leader'); let done = false;
+const end = () => { if (done) return; done = true; leader.classList.add('off'); };
+$('#skip').onclick = end; leader.onclick = end;
+if (matchMedia('(prefers-reduced-motion:reduce)').matches) end();
+else { let n = 3, t0 = performance.now(); const sw = $('#sweep'); const lead = now => { if (done) return; const e = (now - t0) / 700; if (e >= 1) { n--; t0 = now; if (n === 0) return end(); $('#ln').textContent = n; } const a = Math.min(1, (now - t0) / 700) * Math.PI * 2; const x = 100 + 92 * Math.sin(a), y = 100 - 92 * Math.cos(a); sw.setAttribute('d', `M100 100 L100 8 A92 92 0 ${a > Math.PI ? 1 : 0} 1 ${x} ${y} Z`); requestAnimationFrame(lead); }; requestAnimationFrame(lead); }
+frame();
+</script>
+</body>
+</html>

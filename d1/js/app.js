@@ -35,10 +35,10 @@ const DECKS = [
 ];
 const BAGS = ['11_skuba_blue', '13_incredible-2-0', '16_22-yards_black-gold', '15_fusion_blue', '12_skuba_black', '17_22-yards_black-teal', '14_fusion_black'];
 const FEAT = ['0_main-white', '1_usb-port', '2_wheels', '3_multi-compartments', '4_waterproof'];
-const WALL = [['velour_hiring', 'Velour — hiring creative'], ['maverick_1', 'Maverick — product graphic'], ['okay_manage', 'Pro-Orator — illustrated post'], ['public_speaking', 'Public speaking poster'],
-  ['maverick_3', 'Maverick — feature callout'], ['collab', 'Illustrated quote post'], ['po_leadership', 'Pro-Orator — ad creative'], ['thoughts', 'Pro-Orator — illustrated post'],
-  ['confidence', 'Text card'], ['maverick_2', 'Maverick — feature callout'], ['mind_reader_photo', 'Photo quote post'], ['helpful', 'Text card'],
-  ['mind_reader', 'Illustrated post'], ['maverick_4', 'Maverick — feature callout']];
+const WALL = [['velour_hiring', 'Velour — hiring creative'], ['maverick_1', 'FS Focus — Maverick Grey'], ['okay_manage', 'Pro-Orator — illustrated post'], ['public_speaking', 'Public speaking poster'],
+  ['maverick_3', 'FS Focus — feature callout'], ['collab', 'Illustrated quote post'], ['po_leadership', 'Pro-Orator — ad creative'], ['thoughts', 'Pro-Orator — illustrated post'],
+  ['confidence', 'Text card'], ['maverick_2', 'FS Focus — feature callout'], ['mind_reader_photo', 'Photo quote post'], ['helpful', 'Text card'],
+  ['mind_reader', 'Illustrated post'], ['maverick_4', 'FS Focus — feature callout']];
 const MEMES = [['meme_cred', 'CRED', -3], ['meme_goibibo', 'Goibibo', 2], ['meme_fantasy', 'Fantasy Akhada', -2]];
 const BRANDS = [['Pro-Orator Academy', 'proorator.png'], ['Kreelab', 'kreelab.png'], ['Hapsman', 'hapsman.png'], ['DM Living', 'dmliving.png'], ['Velour', 'velour.png'], ['FS Focus', 'fsfocus.png'], ['Meme Marketing Agency', '']];
 const STEPS = [['Brief', 'A 20-minute call on your goals, audience and what’s working now.'], ['Plan', 'A content calendar and hooks you approve before anything is made.'], ['Create', 'Reels, carousels and graphics — with two rounds of changes.'], ['Grow', 'Posting, tracking and doubling down on what performs.']];
