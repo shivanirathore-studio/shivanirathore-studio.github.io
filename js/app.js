@@ -66,19 +66,10 @@ $('#memes').innerHTML = MEMES.map(([k, c, r]) => `<div class="meme rv" style="--
 $('#brands').innerHTML = BRANDS.map(([b, f]) => `<div class="brand rv" title="${esc(b)}">${f ? `<img src="assets/logos/${f}" alt="${esc(b)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))">` : `<span>${esc(b)}</span>`}</div>`).join('');
 $('#steps').innerHTML = STEPS.map(([t, d], i) => `<div class="card step rv"><span class="s" style="font-size:28px">Step ${i + 1}</span><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('');
 
-/* ---------- looks ---------- */
+/* ---------- look (final: sticker) ---------- */
 const root = document.documentElement;
-let look = 'red';
-try { look = localStorage.getItem('sr-look') || 'red'; } catch (e) {}
-const ql = new URLSearchParams(location.search).get('look'); if (['red','sticker','lilac','mix'].includes(ql)) look = ql;
-const setLook = l => {
-  look = l; root.dataset.look = l;
-  $$('#looks button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
-  try { localStorage.setItem('sr-look', l); } catch (e) {}
-  window.dispatchEvent(new Event('lookchange'));
-};
-$$('#looks button').forEach(b => b.addEventListener('click', () => setLook(b.dataset.l)));
-setLook(look);
+let look = 'sticker'; root.dataset.look = look;
+try { localStorage.removeItem('sr-look'); } catch (e) {}
 
 /* ---------- loader ---------- */
 const lnum = $('#lnum'); let p = 0;
