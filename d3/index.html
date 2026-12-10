@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Studio — Shivani Rathore</title>
 <meta name="description" content="Walk into Shivani Rathore's 3D studio — reels, carousels, product graphics, ads and more.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="../d1/js/three.module.min.js"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE late-night creative · IDEA you physically walk into her studio; every object is a piece of work
@@ -146,6 +146,7 @@ $('#pX').onclick = closePanel; addEventListener('keydown', e => { if (e.key === 
 
 /* ---------------- 3D ---------------- */
 const boot = $('#boot');
+setTimeout(() => finishBoot(), 7000);
 const finishBoot = () => { boot.classList.add('on'); setTimeout(() => boot.classList.add('off'), 500); };
 import('../d1/js/three.module.min.js').then(T => build(T)).catch(err => { console.error(err); document.body.classList.add('nogl'); finishBoot(); });
 
@@ -223,7 +224,8 @@ function build(T) {
   box(.42, .03, .3, std(0xf2e7d5), -1.75 + .3, 1.05, -3.55).rotation.y = .3;
 
   /* neon sign */
-  const neonTex = canvasTex(1400, 360, (g, w, h) => { g.font = 'italic 800 190px Syne, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#ff3d9a'; for (const [b, c] of [[60, '#ff3d9a'], [28, '#ff6cb3'], [8, '#ffd0e6'], [0, '#fff4fa']]) { g.shadowBlur = b; g.fillStyle = c; g.fillText('shivani.studio', w / 2, h / 2 + 6); } });
+  const drawNeon = (g, w, h) => { g.clearRect(0, 0, w, h); let fs = 190; g.font = `italic 800 ${fs}px Syne, sans-serif`; const mw = g.measureText('shivani.studio').width; if (mw > w * .86) { fs = fs * w * .86 / mw; g.font = `italic 800 ${fs}px Syne, sans-serif`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#ff3d9a'; for (const [b, c] of [[60, '#ff3d9a'], [28, '#ff6cb3'], [8, '#ffd0e6'], [0, '#fff4fa']]) { g.shadowBlur = b; g.fillStyle = c; g.fillText('shivani.studio', w / 2, h / 2 + 6); } };
+  const neonTex = canvasTex(1400, 360, drawNeon);
   const neon = new T.Mesh(new T.PlaneGeometry(3.6, .93), new T.MeshBasicMaterial({ map: neonTex, transparent: true, toneMapped: false, opacity: 0 })); neon.position.set(-.3, 3.45, -4.97); scene.add(mark(neon, 'about'));
 
   /* framed picture helper */
@@ -331,9 +333,8 @@ function build(T) {
     renderer.render(scene, cam);
     requestAnimationFrame(tick);
   };
-  document.fonts.ready.then(() => { neonTex.needsUpdate = true; });
   // redraw neon after Syne loads
-  document.fonts.load('italic 800 100px Syne').then(() => { const c = neonTex.image, g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); g.font = 'italic 800 190px Syne, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#ff3d9a'; for (const [b, col] of [[60, '#ff3d9a'], [28, '#ff6cb3'], [8, '#ffd0e6'], [0, '#fff4fa']]) { g.shadowBlur = b; g.fillStyle = col; g.fillText('shivani.studio', c.width / 2, c.height / 2 + 6); } neonTex.needsUpdate = true; }).catch(() => {});
+  document.fonts.load('italic 800 100px Syne').then(() => { const c = neonTex.image; drawNeon(c.getContext('2d'), c.width, c.height); neonTex.needsUpdate = true; }).catch(() => {});
   setTimeout(() => { finishBoot(); t0 = performance.now() + 500; }, 700);
   tick();
 }
